@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DListed – Blue Ocean Strategy Concept Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0e0e0f;
+    --surface: #161618;
+    --card: #1c1c1f;
+    --border: rgba(255,255,255,0.07);
+    --teal: #2A9D8F;
+    --teal-light: #3DBFAF;
+    --teal-dim: rgba(42,157,143,0.15);
+    --amber: #E9C46A;
+    --amber-dim: rgba(233,196,106,0.12);
+    --coral: #E76F51;
+    --coral-dim: rgba(231,111,81,0.12);
+    --blue: #4895EF;
+    --blue-dim: rgba(72,149,239,0.12);
+    --purple: #7B61FF;
+    --purple-dim: rgba(123,97,255,0.12);
+    --text: #f0efea;
+    --muted: #8a8880;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(14,14,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 20px;
+    color: var(--teal-light);
+    letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+  .nav-badge {
+    font-size: 11px; font-weight: 500;
+    background: var(--teal-dim);
+    color: var(--teal-light);
+    border: 1px solid rgba(42,157,143,0.3);
+    border-radius: 20px;
+    padding: 4px 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .nav-cta {
+    font-size: 13px; font-weight: 500;
+    color: var(--bg);
+    background: var(--teal);
+    border: none; border-radius: 8px;
+    padding: 9px 20px; cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 1;
+    padding: 140px 40px 80px;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 20px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 24px; height: 1px; background: var(--teal);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5vw, 60px);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--teal-light); }
+  .hero p {
+    font-size: 16px; line-height: 1.7; color: var(--muted);
+    max-width: 420px; margin-bottom: 32px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal); color: var(--bg);
+    font-size: 14px; font-weight: 600;
+    padding: 13px 26px; border-radius: 10px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(42,157,143,0.3); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--text);
+    font-size: 14px; font-weight: 500;
+    padding: 13px 26px; border-radius: 10px; border: 1px solid var(--border);
+    text-decoration: none; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* hero stats */
+  .hero-stats {
+    display: flex; gap: 28px; margin-top: 40px; padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-val {
+    font-family: var(--font-display);
+    font-size: 28px; font-weight: 700; color: var(--text);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* hero visual */
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .orbit-wrap {
+    position: relative; width: 380px; height: 380px;
+  }
+  .orbit-ring {
+    position: absolute; border-radius: 50%;
+    border: 1px dashed rgba(42,157,143,0.2);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: spin 20s linear infinite;
+  }
+  .orbit-ring:nth-child(1) { width: 300px; height: 300px; animation-duration: 18s; }
+  .orbit-ring:nth-child(2) { width: 200px; height: 200px; animation-duration: 28s; animation-direction: reverse; }
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+  .orbit-center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 110px; height: 110px; border-radius: 50%;
+    background: var(--teal-dim); border: 1px solid rgba(42,157,143,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 2px;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(42,157,143,0.2); }
+    50% { box-shadow: 0 0 0 14px rgba(42,157,143,0); }
+  }
+  .orbit-center span:first-child {
+    font-family: var(--font-display); font-size: 15px; font-weight: 800;
+    color: var(--teal-light);
+  }
+  .orbit-center span:last-child { font-size: 9px; color: var(--muted); letter-spacing: 0.5px; }
+  .orbit-dot {
+    position: absolute; width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; transition: transform 0.2s;
+    cursor: default;
+  }
+  .orbit-dot:hover { transform: scale(1.2); }
+
+  /* ── SECTION WRAPPER ── */
+  .section { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 80px 40px; }
+  .section-head { margin-bottom: 48px; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 12px;
+  }
+  .section-label::before { content: ''; display: block; width: 16px; height: 1px; background: var(--muted); }
+  .section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 42px); font-weight: 700;
+    letter-spacing: -1.5px; line-height: 1.1;
+  }
+  .section h2 span { color: var(--teal-light); }
+  .section .sub {
+    font-size: 15px; color: var(--muted); margin-top: 12px; max-width: 560px; line-height: 1.6;
+  }
+
+  /* ── CONCEPT MAP (SVG interactive) ── */
+  .map-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    overflow-x: auto;
+  }
+  .map-wrap svg { width: 100%; min-width: 700px; display: block; }
+
+  /* SVG node hover */
+  .cm-node { cursor: pointer; transition: opacity 0.15s; }
+  .cm-node:hover rect, .cm-node:hover circle { opacity: 0.85; }
+  .cm-node:hover .cm-title { font-weight: 700; }
+
+  /* ── ERIC TABLE ── */
+  .eric-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .eric-col { border-radius: 14px; padding: 24px 20px; }
+  .eric-col.eliminate { background: var(--coral-dim); border: 1px solid rgba(231,111,81,0.25); }
+  .eric-col.reduce    { background: var(--amber-dim);  border: 1px solid rgba(233,196,106,0.25); }
+  .eric-col.raise     { background: var(--teal-dim);   border: 1px solid rgba(42,157,143,0.25); }
+  .eric-col.create    { background: var(--blue-dim);   border: 1px solid rgba(72,149,239,0.25); }
+  .eric-label {
+    font-family: var(--font-display);
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .eric-col.eliminate .eric-label { color: var(--coral); }
+  .eric-col.reduce    .eric-label { color: var(--amber); }
+  .eric-col.raise     .eric-label { color: var(--teal-light); }
+  .eric-col.create    .eric-label { color: var(--blue); }
+  .eric-item {
+    font-size: 13px; color: var(--muted); line-height: 1.5;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .eric-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .eric-item strong { display: block; color: var(--text); font-weight: 500; font-size: 13px; }
+
+  /* ── PERSONA CARD ── */
+  .persona-grid {
+    display: grid; grid-template-columns: 380px 1fr; gap: 24px;
+  }
+  .persona-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+  }
+  .persona-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--teal-dim); border: 2px solid rgba(42,157,143,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; margin-bottom: 20px;
+  }
+  .persona-name {
+    font-family: var(--font-display); font-size: 22px; font-weight: 700;
+    letter-spacing: -0.5px; margin-bottom: 4px;
+  }
+  .persona-role { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  .persona-tag {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    background: var(--teal-dim); color: var(--teal-light);
+    border: 1px solid rgba(42,157,143,0.25); border-radius: 20px;
+    padding: 3px 10px; margin: 3px 3px 3px 0;
+  }
+  .persona-detail {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;
+  }
+  .detail-item { background: var(--surface); border-radius: 10px; padding: 14px 16px; }
+  .detail-item .d-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+  .detail-item .d-val { font-size: 14px; font-weight: 500; }
+  .pain-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+  }
+  .pain-title {
+    font-family: var(--font-display); font-size: 17px; font-weight: 700;
+    letter-spacing: -0.5px; margin-bottom: 20px; color: var(--coral);
+  }
+  .pain-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+    font-size: 14px; color: var(--muted); line-height: 1.5;
+  }
+  .pain-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .pain-icon {
+    width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;
+    background: var(--coral-dim); color: var(--coral);
+    display: flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+
+  /* ── PAYMENT FLOW ── */
+  .payment-flow {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .flow-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px 20px; position: relative; overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .flow-card:hover { transform: translateY(-3px); }
+  .flow-card.teal  { border-color: rgba(42,157,143,0.3); }  .flow-card.teal:hover  { border-color: var(--teal); }
+  .flow-card.amber { border-color: rgba(233,196,106,0.2); } .flow-card.amber:hover { border-color: var(--amber); }
+  .flow-card.coral { border-color: rgba(231,111,81,0.2); }  .flow-card.coral:hover { border-color: var(--coral); }
+  .flow-card.blue  { border-color: rgba(72,149,239,0.2); }  .flow-card.blue:hover  { border-color: var(--blue); }
+  .flow-card.purple{ border-color: rgba(123,97,255,0.2); }  .flow-card.purple:hover{ border-color: var(--purple); }
+  .flow-num {
+    font-family: var(--font-display); font-size: 36px; font-weight: 800;
+    letter-spacing: -2px; opacity: 0.08; position: absolute; top: 12px; right: 20px;
+  }
+  .flow-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 14px;
+  }
+  .flow-card.teal  .flow-icon { background: var(--teal-dim); }
+  .flow-card.amber .flow-icon { background: var(--amber-dim); }
+  .flow-card.coral .flow-icon { background: var(--coral-dim); }
+  .flow-card.blue  .flow-icon { background: var(--blue-dim); }
+  .flow-card.purple .flow-icon { background: var(--purple-dim); }
+  .flow-card h3 {
+    font-family: var(--font-display); font-size: 15px; font-weight: 700;
+    margin-bottom: 6px; letter-spacing: -0.3px;
+  }
+  .flow-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .flow-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .flow-tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 20px;
+    font-weight: 500; background: var(--surface); color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  /* ── INTERVIEW INSIGHTS ── */
+  .insight-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  .insight-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px; display: flex; gap: 16px; align-items: flex-start;
+  }
+  .insight-pct {
+    font-family: var(--font-display); font-size: 34px; font-weight: 800;
+    color: var(--teal-light); letter-spacing: -2px; line-height: 1;
+    flex-shrink: 0;
+  }
+  .insight-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .insight-text strong { color: var(--text); font-weight: 500; }
+
+  /* ── PROBLEM STATEMENT ── */
+  .ps-wrap {
+    background: linear-gradient(135deg, rgba(42,157,143,0.08) 0%, rgba(72,149,239,0.05) 100%);
+    border: 1px solid rgba(42,157,143,0.2);
+    border-radius: 20px; padding: 48px;
+    position: relative; overflow: hidden;
+  }
+  .ps-wrap::before {
+    content: '"'; position: absolute; top: -10px; left: 30px;
+    font-family: var(--font-display); font-size: 180px; font-weight: 800;
+    color: var(--teal); opacity: 0.06; line-height: 1;
+  }
+  .ps-text {
+    font-family: var(--font-display); font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 600; line-height: 1.5; letter-spacing: -0.5px;
+    position: relative; z-index: 1; max-width: 700px;
+  }
+  .ps-text em { color: var(--teal-light); font-style: normal; }
+  .ps-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--muted); margin-bottom: 20px; font-weight: 600;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 36px 40px; max-width: 1200px; margin: 0 auto 0;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer .f-logo {
+    font-family: var(--font-display); font-weight: 800; font-size: 16px; color: var(--teal-light);
+  }
+  footer p { font-size: 12px; color: var(--muted); }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--border); max-width: 1200px; margin: 0 auto; }
+
+  /* ── TOOLTIP ── */
+  #tooltip {
+    position: fixed; z-index: 999; pointer-events: none;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 13px; color: var(--text); max-width: 200px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    opacity: 0; transition: opacity 0.15s;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .hero { grid-template-columns: 1fr; padding: 100px 20px 60px; gap: 40px; }
+    .hero-visual { display: none; }
+    .section { padding: 60px 20px; }
+    .eric-grid { grid-template-columns: 1fr 1fr; }
+    .payment-flow { grid-template-columns: 1fr 1fr; }
+    .persona-grid { grid-template-columns: 1fr; }
+    .insight-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">DLISTED</a>
+  <span class="nav-badge">Blue Ocean Strategy</span>
+  <a class="nav-cta" href="https://dlisted-info.vercel.app/" target="_blank">Kunjungi Marketplace →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content fade-in">
+    <div class="hero-eyebrow">Digital Health Platform</div>
+    <h1>Menciptakan<br/><span>Pasar Baru</span><br/>di Digital Health</h1>
+    <p>DListed hadir sebagai solusi kesehatan digital yang personal, fleksibel, dan terjangkau — keluar dari persaingan ketat platform fitness biasa menuju <em>blue ocean</em>.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#concept-map">Lihat Concept Map ↓</a>
+      <a class="btn-ghost" href="#problem">Problem Statement</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">5</div>
+        <div class="stat-label">Responden Diwawancara</div>
+      </div>
+      <div>
+        <div class="stat-val">17–25</div>
+        <div class="stat-label">Target Usia (tahun)</div>
+      </div>
+      <div>
+        <div class="stat-val">100%</div>
+        <div class="stat-label">Butuh Reminder Sistem</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual fade-in">
+    <div class="orbit-wrap">
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring"></div>
+      <div class="orbit-center">
+        <span>DLISTED</span>
+        <span>MARKETPLACE</span>
+      </div>
+      <!-- orbit dots -->
+      <div class="orbit-dot" style="top:8px;left:50%;transform:translateX(-50%);background:rgba(42,157,143,0.15);border:1px solid rgba(42,157,143,0.3)" title="Kesehatan">💪</div>
+      <div class="orbit-dot" style="top:50%;right:4px;transform:translateY(-50%);background:rgba(233,196,106,0.15);border:1px solid rgba(233,196,106,0.3)">📊</div>
+      <div class="orbit-dot" style="bottom:8px;left:50%;transform:translateX(-50%);background:rgba(231,111,81,0.15);border:1px solid rgba(231,111,81,0.3)">🎯</div>
+      <div class="orbit-dot" style="top:50%;left:4px;transform:translateY(-50%);background:rgba(72,149,239,0.15);border:1px solid rgba(72,149,239,0.3)">💳</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- CONCEPT MAP SECTION -->
+<div class="section" id="concept-map">
+  <div class="section-head fade-in">
+    <div class="section-label">Interactive</div>
+    <h2>Online Payment <span>Concept Map</span></h2>
+    <p class="sub">Peta konsep ekosistem pembayaran digital DListed — dari pricing model hingga sistem akuntabilitas pengguna. Hover node untuk detail.</p>
+  </div>
+
+  <div class="map-wrap fade-in">
+    <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#3a3a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- ── CONNECTOR LINES ── -->
+      <!-- top to center -->
+      <path d="M170 108 Q200 200 360 248" fill="none" stroke="#2a2a2d" stroke-width="1.2" marker-end="url(#arr)"/>
+      <path d="M340 108 Q345 180 380 248" fill="none" stroke="#2a2a2d" stroke-width="1.2" marker-end="url(#arr)"/>
+      <path d="M560 108 Q510 200 440 248" fill="none" stroke="#2a2a2d" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- left to center -->
+      <line x1="158" y1="262" x2="330" y2="272" stroke="#2a2a2d" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="80" y1="352" x2="80" y2="296" stroke="#2a2a2d" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="130" y1="342" x2="310" y2="285" stroke="#2a2a2d" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+      <!-- right to center -->
+      <line x1="742" y1="262" x2="570" y2="272" stroke="#2a2a2d" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="820" y1="352" x2="820" y2="296" stroke="#2a2a2d" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="770" y1="342" x2="590" y2="285" stroke="#2a2a2d" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+      <!-- bottom to center -->
+      <path d="M160 430 Q200 370 350 308" fill="none" stroke="#2a2a2d" stroke-width="1.2" marker-end="url(#arr)"/>
+      <path d="M370 430 Q375 380 400 308" fill="none" stroke="#2a2a2d" stroke-width="1.2" marker-end="url(#arr)"/>
+      <path d="M620 430 Q580 380 450 308" fill="none" stroke="#2a2a2d" stroke-width="1.2" marker-end="url(#arr)"/>
+      <path d="M800 430 Q720 380 460 300" fill="none" stroke="#2a2a2d" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+      <!-- ── CENTER HUB ── -->
+      <g class="cm-node" id="node-hub" data-tip="Platform utama DListed — penghubung semua ekosistem pembayaran digital health">
+        <rect x="295" y="240" width="210" height="68" rx="14" fill="rgba(123,97,255,0.12)" stroke="#7B61FF" stroke-width="1.2"/>
+        <text x="400" y="267" text-anchor="middle" fill="#a695ff" font-family="'Syne',sans-serif" font-size="15" font-weight="700" class="cm-title">DListed</text>
+        <text x="400" y="287" text-anchor="middle" fill="#6b6880" font-family="'DM Sans',sans-serif" font-size="11">Online Payment Hub</text>
+      </g>
+
+      <!-- ── TOP ROW – TEAL (Pricing) ── -->
+      <g class="cm-node" id="node-t1" data-tip="Tiga tier: Freemium (gratis), Basic (fitur dasar), Pro (full coaching + tracking)">
+        <rect x="80" y="56" width="180" height="52" rx="10" fill="rgba(42,157,143,0.1)" stroke="#2A9D8F" stroke-width="0.8"/>
+        <text x="170" y="77" text-anchor="middle" fill="#3DBFAF" font-family="'Syne',sans-serif" font-size="12.5" font-weight="700" class="cm-title">Paket Harga</text>
+        <text x="170" y="95" text-anchor="middle" fill="#4a8f86" font-family="'DM Sans',sans-serif" font-size="10.5">Freemium · Basic · Pro</text>
+      </g>
+
+      <g class="cm-node" id="node-t2" data-tip="Langganan bulanan Rp25K–Rp75K — auto-renew via e-wallet atau kartu debit">
+        <rect x="270" y="56" width="180" height="52" rx="10" fill="rgba(42,157,143,0.1)" stroke="#2A9D8F" stroke-width="0.8"/>
+        <text x="360" y="77" text-anchor="middle" fill="#3DBFAF" font-family="'Syne',sans-serif" font-size="12.5" font-weight="700" class="cm-title">Langganan</text>
+        <text x="360" y="95" text-anchor="middle" fill="#4a8f86" font-family="'DM Sans',sans-serif" font-size="10.5">Bulanan / tahunan</text>
+      </g>
+
+      <g class="cm-node" id="node-t3" data-tip="Bayar per sesi coaching, per e-book, atau per fitur premium — cocok untuk user kasual">
+        <rect x="470" y="56" width="180" height="52" rx="10" fill="rgba(42,157,143,0.1)" stroke="#2A9D8F" stroke-width="0.8"/>
+        <text x="560" y="77" text-anchor="middle" fill="#3DBFAF" font-family="'Syne',sans-serif" font-size="12.5" font-weight="700" class="cm-title">Pay-per-use</text>
+        <text x="560" y="95" text-anchor="middle" fill="#4a8f86" font-family="'DM Sans',sans-serif" font-size="10.5">Sesi coaching · fitur</text>
+      </g>
+
+      <!-- ── LEFT – BLUE (Payment methods) ── -->
+      <g class="cm-node" id="node-l1" data-tip="Transfer bank, virtual account BCA/Mandiri/BNI, serta semua e-wallet populer Indonesia">
+        <rect x="0" y="234" width="158" height="56" rx="10" fill="rgba(72,149,239,0.1)" stroke="#4895EF" stroke-width="0.8"/>
+        <text x="79" y="255" text-anchor="middle" fill="#6eb3f5" font-family="'Syne',sans-serif" font-size="12" font-weight="700" class="cm-title">Metode Bayar</text>
+        <text x="79" y="273" text-anchor="middle" fill="#3d6fa0" font-family="'DM Sans',sans-serif" font-size="10">Transfer · e-wallet · VA</text>
+      </g>
+
+      <g class="cm-node" id="node-l2" data-tip="GoPay, OVO, Dana, ShopeePay, dan QRIS universal — semua dalam satu checkout">
+        <rect x="0" y="318" width="158" height="56" rx="10" fill="rgba(72,149,239,0.1)" stroke="#4895EF" stroke-width="0.8"/>
+        <text x="79" y="339" text-anchor="middle" fill="#6eb3f5" font-family="'Syne',sans-serif" font-size="12" font-weight="700" class="cm-title">E-wallet / QRIS</text>
+        <text x="79" y="357" text-anchor="middle" fill="#3d6fa0" font-family="'DM Sans',sans-serif" font-size="10">GoPay · OVO · Dana</text>
+      </g>
+
+      <!-- ── RIGHT – CORAL (Coach/Mitra) ── -->
+      <g class="cm-node" id="node-r1" data-tip="Coach menerima % dari setiap sesi/produk yang terjual — dibayar otomatis mingguan">
+        <rect x="742" y="234" width="158" height="56" rx="10" fill="rgba(231,111,81,0.1)" stroke="#E76F51" stroke-width="0.8"/>
+        <text x="821" y="255" text-anchor="middle" fill="#f0896e" font-family="'Syne',sans-serif" font-size="12" font-weight="700" class="cm-title">Bagi Hasil Coach</text>
+        <text x="821" y="273" text-anchor="middle" fill="#8a4030" font-family="'DM Sans',sans-serif" font-size="10">Sistem digital otomatis</text>
+      </g>
+
+      <g class="cm-node" id="node-r2" data-tip="Coach punya dashboard sendiri: lihat klien, progres, pendapatan, dan jadwal sesi">
+        <rect x="742" y="318" width="158" height="56" rx="10" fill="rgba(231,111,81,0.1)" stroke="#E76F51" stroke-width="0.8"/>
+        <text x="821" y="339" text-anchor="middle" fill="#f0896e" font-family="'Syne',sans-serif" font-size="12" font-weight="700" class="cm-title">Dashboard Coach</text>
+        <text x="821" y="357" text-anchor="middle" fill="#8a4030" font-family="'DM Sans',sans-serif" font-size="10">Monitoring pendapatan</text>
+      </g>
+
+      <!-- ── BOTTOM – AMBER (Fitur konsistensi) ── -->
+      <g class="cm-node" id="node-b1" data-tip="Push notification + WhatsApp reminder harian — sistem yang 'memaksa' konsisten seperti hasil wawancara">
+        <rect x="68" y="408" width="178" height="52" rx="10" fill="rgba(233,196,106,0.1)" stroke="#E9C46A" stroke-width="0.8"/>
+        <text x="157" y="428" text-anchor="middle" fill="#d4ae55" font-family="'Syne',sans-serif" font-size="12" font-weight="700" class="cm-title">Reminder Sistem</text>
+        <text x="157" y="447" text-anchor="middle" fill="#7a6530" font-family="'DM Sans',sans-serif" font-size="10">Notifikasi · accountability</text>
+      </g>
+
+      <g class="cm-node" id="node-b2" data-tip="Visual progres otomatis: streak, kalori, berat badan, sesi selesai — semua tertrack tanpa input manual">
+        <rect x="278" y="408" width="178" height="52" rx="10" fill="rgba(233,196,106,0.1)" stroke="#E9C46A" stroke-width="0.8"/>
+        <text x="367" y="428" text-anchor="middle" fill="#d4ae55" font-family="'Syne',sans-serif" font-size="12" font-weight="700" class="cm-title">Tracking Progres</text>
+        <text x="367" y="447" text-anchor="middle" fill="#7a6530" font-family="'DM Sans',sans-serif" font-size="10">Otomatis · visual</text>
+      </g>
+
+      <g class="cm-node" id="node-b3" data-tip="Garansi uang kembali 7 hari jika tidak puas — membangun kepercayaan segmen mahasiswa">
+        <rect x="490" y="408" width="178" height="52" rx="10" fill="rgba(233,196,106,0.1)" stroke="#E9C46A" stroke-width="0.8"/>
+        <text x="579" y="428" text-anchor="middle" fill="#d4ae55" font-family="'Syne',sans-serif" font-size="12" font-weight="700" class="cm-title">Garansi / Refund</text>
+        <text x="579" y="447" text-anchor="middle" fill="#7a6530" font-family="'DM Sans',sans-serif" font-size="10">Kebijakan pengguna</text>
+      </g>
+
+      <g class="cm-node" id="node-b4" data-tip="Komunitas sesama user: tantangan bersama, leaderboard, support sistem — konversi habit jadi social">
+        <rect x="700" y="408" width="178" height="52" rx="10" fill="rgba(233,196,106,0.1)" stroke="#E9C46A" stroke-width="0.8"/>
+        <text x="789" y="428" text-anchor="middle" fill="#d4ae55" font-family="'Syne',sans-serif" font-size="12" font-weight="700" class="cm-title">Komunitas</text>
+        <text x="789" y="447" text-anchor="middle" fill="#7a6530" font-family="'DM Sans',sans-serif" font-size="10">Leaderboard · challenge</text>
+      </g>
+
+      <!-- LEGEND -->
+      <rect x="28" y="502" width="10" height="10" rx="2" fill="rgba(42,157,143,0.3)" stroke="#2A9D8F" stroke-width="0.8"/>
+      <text x="44" y="512" fill="#4a8a80" font-family="'DM Sans',sans-serif" font-size="10">Pricing model</text>
+      <rect x="148" y="502" width="10" height="10" rx="2" fill="rgba(72,149,239,0.3)" stroke="#4895EF" stroke-width="0.8"/>
+      <text x="164" y="512" fill="#3d6fa0" font-family="'DM Sans',sans-serif" font-size="10">Metode bayar</text>
+      <rect x="268" y="502" width="10" height="10" rx="2" fill="rgba(231,111,81,0.3)" stroke="#E76F51" stroke-width="0.8"/>
+      <text x="284" y="512" fill="#8a4030" font-family="'DM Sans',sans-serif" font-size="10">Coach / mitra</text>
+      <rect x="388" y="502" width="10" height="10" rx="2" fill="rgba(233,196,106,0.3)" stroke="#E9C46A" stroke-width="0.8"/>
+      <text x="404" y="512" fill="#7a6530" font-family="'DM Sans',sans-serif" font-size="10">Fitur konsistensi</text>
+      <rect x="510" y="502" width="10" height="10" rx="2" fill="rgba(123,97,255,0.3)" stroke="#7B61FF" stroke-width="0.8"/>
+      <text x="526" y="512" fill="#6a58c0" font-family="'DM Sans',sans-serif" font-size="10">Hub utama</text>
+    </svg>
+  </div>
+</div>
+
+<!-- TOOLTIP -->
+<div id="tooltip"></div>
+
+<hr class="divider"/>
+
+<!-- PAYMENT BREAKDOWN SECTION -->
+<div class="section" id="payment">
+  <div class="section-head fade-in">
+    <div class="section-label">Breakdown</div>
+    <h2>Ekosistem <span>Pembayaran</span></h2>
+    <p class="sub">Setiap komponen dirancang untuk menurunkan friction dan memaksimalkan konversi user muda dengan daya beli terbatas.</p>
+  </div>
+  <div class="payment-flow fade-in">
+    <div class="flow-card teal">
+      <div class="flow-num">01</div>
+      <div class="flow-icon">💰</div>
+      <h3>Freemium → Premium</h3>
+      <p>Model freemium menurunkan barrier masuk. User mencoba gratis, lalu upgrade ke Basic atau Pro saat sudah terbukti manfaatnya.</p>
+      <div class="flow-tags"><span class="flow-tag">Freemium</span><span class="flow-tag">Rp25K/bln</span><span class="flow-tag">Rp75K/bln</span></div>
+    </div>
+    <div class="flow-card blue">
+      <div class="flow-num">02</div>
+      <div class="flow-icon">📱</div>
+      <h3>Checkout 1-Tap</h3>
+      <p>Integrasi QRIS, GoPay, OVO, Dana, dan Virtual Account. Satu checkout universal — tidak perlu pindah app.</p>
+      <div class="flow-tags"><span class="flow-tag">QRIS</span><span class="flow-tag">GoPay</span><span class="flow-tag">OVO</span><span class="flow-tag">Dana</span></div>
+    </div>
+    <div class="flow-card amber">
+      <div class="flow-num">03</div>
+      <div class="flow-icon">🔔</div>
+      <h3>Smart Reminder</h3>
+      <p>Sistem reminder pintar berbasis jadwal user — push notif, WhatsApp blast, dan reminder tagihan berlangganan.</p>
+      <div class="flow-tags"><span class="flow-tag">Push notif</span><span class="flow-tag">WhatsApp</span><span class="flow-tag">Auto-renew</span></div>
+    </div>
+    <div class="flow-card coral">
+      <div class="flow-num">04</div>
+      <div class="flow-icon">🤝</div>
+      <h3>Revenue Sharing Coach</h3>
+      <p>Coach mitra mendapat % otomatis dari setiap transaksi. Dibayar mingguan via transfer bank atau e-wallet.</p>
+      <div class="flow-tags"><span class="flow-tag">30–50% share</span><span class="flow-tag">Auto-pay</span></div>
+    </div>
+    <div class="flow-card teal">
+      <div class="flow-num">05</div>
+      <div class="flow-icon">📊</div>
+      <h3>Tracking & Analytics</h3>
+      <p>Setiap transaksi dan aktivitas tercatat — user lihat progres, coach lihat retensi klien, bisnis lihat LTV.</p>
+      <div class="flow-tags"><span class="flow-tag">Progres visual</span><span class="flow-tag">Streak</span><span class="flow-tag">LTV</span></div>
+    </div>
+    <div class="flow-card purple">
+      <div class="flow-num">06</div>
+      <div class="flow-icon">🛡️</div>
+      <h3>Garansi & Keamanan</h3>
+      <p>Garansi uang kembali 7 hari, enkripsi SSL, dan perlindungan data sesuai regulasi PDP Indonesia.</p>
+      <div class="flow-tags"><span class="flow-tag">7-day guarantee</span><span class="flow-tag">SSL</span><span class="flow-tag">PDP</span></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- ERIC TABLE -->
+<div class="section" id="eric">
+  <div class="section-head fade-in">
+    <div class="section-label">Framework</div>
+    <h2>ERIC <span>Framework</span></h2>
+    <p class="sub">Eliminate–Reduce–Increase–Create — empat gerakan stratejis DListed untuk keluar dari red ocean fitness platform.</p>
+  </div>
+  <div class="eric-grid fade-in">
+    <div class="eric-col eliminate">
+      <div class="eric-label">Eliminate</div>
+      <div class="eric-item"><strong>Ketergantungan gym fisik</strong>Latihan di mana saja, kapan saja</div>
+      <div class="eric-item"><strong>Informasi kesehatan tidak jelas</strong>Konten terstruktur & evidence-based</div>
+      <div class="eric-item"><strong>Biaya sewa tempat</strong>100% operasional digital</div>
+      <div class="eric-item"><strong>Jam kerja terbatas</strong>Coaching tersedia 24/7</div>
+    </div>
+    <div class="eric-col reduce">
+      <div class="eric-label">Reduce</div>
+      <div class="eric-item"><strong>Harga coaching mahal</strong>Dari jutaan → puluhan ribu/bulan</div>
+      <div class="eric-item"><strong>Kompleksitas program</strong>Program sederhana, langsung actionable</div>
+      <div class="eric-item"><strong>Biaya operasional offline</strong>Tanpa overhead fisik</div>
+      <div class="eric-item"><strong>Ketergantungan tatap muka</strong>Async coaching via chat & video</div>
+    </div>
+    <div class="eric-col raise">
+      <div class="eric-label">Raise</div>
+      <div class="eric-item"><strong>Akses fleksibel 24/7</strong>Dashboard & materi always-on</div>
+      <div class="eric-item"><strong>Interaksi digital</strong>Chat, video call, komunitas</div>
+      <div class="eric-item"><strong>Jangkauan pasar coach</strong>Dari lokal → nasional</div>
+      <div class="eric-item"><strong>Kredibilitas online</strong>Review, sertifikat, portofolio</div>
+    </div>
+    <div class="eric-col create">
+      <div class="eric-label">Create</div>
+      <div class="eric-item"><strong>Sistem tracking otomatis</strong>Progres visual tanpa input manual</div>
+      <div class="eric-item"><strong>Reminder & accountability</strong>Sistem yang "memaksa" konsisten</div>
+      <div class="eric-item"><strong>Bagi hasil digital coach</strong>Revenue sharing transparan</div>
+      <div class="eric-item"><strong>Dashboard monitoring klien</strong>Coach kelola semua klien 1 tempat</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- PERSONA + PAIN SECTION -->
+<div class="section" id="persona">
+  <div class="section-head fade-in">
+    <div class="section-label">User Research</div>
+    <h2>Target <span>Persona</span></h2>
+    <p class="sub">Berdasarkan wawancara 5 responden usia 18–23 tahun di perkotaan Indonesia.</p>
+  </div>
+  <div class="persona-grid fade-in">
+    <div class="persona-card">
+      <div class="persona-avatar">🧑‍💻</div>
+      <div class="persona-name">Hizkia Immanuel</div>
+      <div class="persona-role">Mahasiswa + Freelance · Jakarta</div>
+      <span class="persona-tag">22 tahun</span>
+      <span class="persona-tag">Perkotaan</span>
+      <span class="persona-tag">Rp3 juta/bln</span>
+      <div class="persona-detail">
+        <div class="detail-item">
+          <div class="d-label">Tujuan</div>
+          <div class="d-val">Turun berat badan</div>
+        </div>
+        <div class="detail-item">
+          <div class="d-label">Hambatan</div>
+          <div class="d-val">Tidak ada waktu gym</div>
+        </div>
+        <div class="detail-item">
+          <div class="d-label">Perilaku</div>
+          <div class="d-val">Sering scroll konten kesehatan</div>
+        </div>
+        <div class="detail-item">
+          <div class="d-label">Problem</div>
+          <div class="d-val">Bingung mulai, tidak konsisten</div>
+        </div>
+      </div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-title">Pain Points yang Belum Terlayani</div>
+      <div class="pain-item">
+        <div class="pain-icon">💸</div>
+        <span>Konsultasi personal trainer <strong>terlalu mahal</strong> — tidak terjangkau untuk mahasiswa/fresh graduate</span>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">⏰</div>
+        <span>Waktu terbatas karena kuliah & kerja — <strong>tidak bisa gym rutin</strong></span>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">🔄</div>
+        <span>Sulit konsisten — membeli e-book, nonton YouTube, tapi <strong>tidak pernah selesai</strong></span>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">📱</div>
+        <span>Informasi kesehatan di media sosial <strong>tidak terstruktur</strong> dan membingungkan</span>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">📊</div>
+        <span>Tidak ada sistem monitoring yang <strong>sederhana dan terjangkau</strong></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- INTERVIEW INSIGHTS -->
+<div class="section" id="insights">
+  <div class="section-head fade-in">
+    <div class="section-label">Hasil Wawancara</div>
+    <h2>Data <span>Lapangan</span></h2>
+    <p class="sub">5 responden, usia 18–23 tahun — insight langsung dari target pasar.</p>
+  </div>
+  <div class="insight-grid fade-in">
+    <div class="insight-card">
+      <div class="insight-pct">80%</div>
+      <div class="insight-text"><strong>4 dari 5 responden</strong> ingin hidup sehat tapi gagal konsisten. Niat ada, sistem tidak ada.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-pct">100%</div>
+      <div class="insight-text"><strong>Semua responden</strong> menganggap personal trainer terlalu mahal. Price sensitivity sangat tinggi.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-pct">60%</div>
+      <div class="insight-text"><strong>3 dari 5 responden</strong> pernah beli e-book kesehatan tapi tidak selesai dibaca. Content alone tidak cukup.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-pct">100%</div>
+      <div class="insight-text"><strong>Semua responden</strong> ingin sistem yang simpel dan ada reminder. <em>Key insight: mereka butuh sistem, bukan sekadar materi.</em></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- PROBLEM STATEMENT -->
+<div class="section" id="problem">
+  <div class="section-head fade-in">
+    <div class="section-label">Problem Statement</div>
+    <h2>Pernyataan <span>Masalah</span></h2>
+  </div>
+  <div class="ps-wrap fade-in">
+    <div class="ps-label">Problem Statement</div>
+    <div class="ps-text">
+      Mahasiswa dan pekerja muda usia <em>17–25 tahun</em> membutuhkan sistem kesehatan digital yang <em>terjangkau, fleksibel, dan membantu konsistensi</em>, karena layanan yang ada saat ini terlalu mahal, tidak personal, dan tidak memberikan <em>sistem monitoring yang sederhana</em>.
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">DLISTED</div>
+  <p>Blue Ocean Strategy · Digital Health Platform · 2025</p>
+  <a class="nav-cta" href="https://dlisted-info.vercel.app/" target="_blank" style="font-size:12px;padding:8px 16px;">Marketplace →</a>
+</footer>
+
+<script>
+  // Tooltip for concept map nodes
+  const tooltip = document.getElementById('tooltip');
+  document.querySelectorAll('.cm-node').forEach(node => {
+    node.addEventListener('mouseenter', e => {
+      const tip = node.getAttribute('data-tip');
+      if (!tip) return;
+      tooltip.textContent = tip;
+      tooltip.style.opacity = '1';
+    });
+    node.addEventListener('mousemove', e => {
+      tooltip.style.left = (e.clientX + 14) + 'px';
+      tooltip.style.top  = (e.clientY - 10) + 'px';
+    });
+    node.addEventListener('mouseleave', () => {
+      tooltip.style.opacity = '0';
+    });
+  });
+
+  // Scroll fade-in
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
